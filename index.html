@@ -572,11 +572,12 @@
       <span class="de">Kein Newsletter, der zuspammt. Ein Beweisstück. Einmal die Woche: wie ich diese Wesen wirklich bändige — hands-on, im Jetzt, keine Floskeln. Melde dich an und sieh selbst.</span>
       <span class="en">Not a newsletter that spams. A proof piece. Once a week: how I actually tame these creatures — hands-on, in the now, no fluff. Sign up and see for yourself.</span>
     </p>
-    <form class="newsletter-form" id="newsletter-form">
-      <input type="email" required placeholder="you@example.com" aria-label="E-Mail">
+    <form class="newsletter-form" id="newsletter-form" action="https://buttondown.com/api/emails/embed-subscribe/krafting-ai" method="post" target="_blank">
+      <input type="email" name="email" required placeholder="you@example.com" aria-label="E-Mail">
+      <input type="hidden" name="embed" value="1">
       <button type="submit" class="submit"><span class="de">Anmelden</span><span class="en">Sign up</span></button>
     </form>
-    <div class="form-note" id="newsletter-note"></div>
+    <div class="form-note" id="newsletter-note"><span class="de">Danach kommt eine Bestätigungs-Mail — erst damit bist du drin.</span><span class="en">A confirmation email follows — that's what completes your signup.</span></div>
   </section>
 
   <section class="contact">
@@ -643,16 +644,6 @@
     });
 
     setLang((function () { try { return localStorage.getItem('crafting-lang') || 'de'; } catch (e) { return 'de'; } })());
-
-    // Newsletter — proof of concept
-    document.getElementById('newsletter-form').addEventListener('submit', function (e) {
-      e.preventDefault();
-      var note = document.getElementById('newsletter-note');
-      note.textContent = document.documentElement.lang === 'de'
-        ? 'Danke. Bis zur ersten Ausgabe.'
-        : 'Thanks. See you in the first issue.';
-      this.reset();
-    });
 
     // Contact — mailto fallback (no backend yet)
     document.getElementById('contact-form').addEventListener('submit', function (e) {
