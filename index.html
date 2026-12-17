@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Krafting AI — Menschen, nicht Prozesse</title>
-<meta name="description" content="Ich transformiere keine Unternehmens-Prozesse mit AI und Agents. Ich enable den Einzelnen zu Peak Performance. 80 % deiner Arbeit erledigt die AI — für die 20 % Menschliches hast du 80 % deiner Zeit.">
+<meta name="description" content="Ich enable den Einzelnen zu AI-augmented Peak Performance. 80 % deiner Arbeit erledigt die AI — für die 20 % Menschliches hast du 80 % deiner Zeit.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -304,6 +304,90 @@
   .spec .item .v { color: var(--ink); }
   .spec .item .v.big { color: var(--amber); font-size: 16px; font-weight: 500; }
 
+
+  .setup-lead { font-size: 1.5rem !important; font-weight: 600; line-height: 1.25; color: var(--ink) !important; margin-bottom: 18px; }
+  .steck { border: 2px solid var(--ink); padding: 26px 30px 10px; }
+  .steck-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 14px; }
+  .steck-head .title { font-family: 'IBM Plex Mono', monospace; font-size: 15px; letter-spacing: 0.22em; text-transform: uppercase; }
+  .steck-head .sub { font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.2em; color: var(--faded); }
+  .steck .spec-grid .item:nth-last-child(-n+2) { border-bottom: 0; }
+  /* ---------- self-check ---------- */
+  .check { margin: 64px 0; padding-top: 34px; border-top: 2px solid var(--ink); }
+  .check-head { font-weight: 600; font-size: clamp(1.7rem, 4vw, 2.5rem); line-height: 1.12; max-width: 20em; }
+  .check-for { margin-top: 16px; font-size: 1.15rem; color: #3a362f; max-width: 36em; }
+  .q { border: 0; margin-top: 30px; padding-top: 18px; border-top: 1px solid var(--hairline); }
+  .q legend { font-weight: 600; font-size: 1.25rem; line-height: 1.3; padding: 0; float: left; width: 100%; margin-bottom: 14px; }
+  .q legend .n { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--amber); letter-spacing: 0.1em; display: block; margin-bottom: 4px; font-weight: 400; }
+  .opts { clear: both; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .opts label { display: flex; gap: 10px; align-items: flex-start; border: 1px solid var(--hairline); padding: 12px 14px; cursor: pointer; font-size: 1.02rem; line-height: 1.35; min-height: 48px; }
+  .opts label:hover { border-color: var(--ink); }
+  .opts input { accent-color: var(--amber); margin-top: 4px; flex: none; width: 16px; height: 16px; }
+  .opts label:has(input:checked) { border-color: var(--amber); background: rgba(217,119,6,0.07); }
+  .opts input:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+  .result { margin-top: 34px; border: 2px solid var(--ink); padding: 28px 30px; display: grid; grid-template-columns: auto 1fr; gap: 28px; align-items: start; }
+  .result[hidden] { display: none; }
+  .score { font-weight: 700; font-size: clamp(3.4rem, 9vw, 5rem); line-height: 0.9; color: var(--amber); white-space: nowrap; }
+  .score small { font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: var(--faded); font-weight: 400; margin-left: 6px; }
+  .r-head { font-weight: 700; font-size: 1.45rem; line-height: 1.2; }
+  .r-txt { margin-top: 8px; font-size: 1.1rem; color: #3a362f; }
+  .r-gap { margin-top: 12px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; line-height: 1.6; }
+  .r-gap b { color: var(--amber); font-weight: 500; }
+  .result .cta { margin-top: 18px; }
+  .steps { list-style: none; counter-reset: st; border-top: 1px solid var(--ink); }
+  .steps li { counter-increment: st; position: relative; padding: 16px 4px 16px 44px; border-bottom: 1px solid var(--hairline); font-size: 1.08rem; line-height: 1.45; color: #3a362f; }
+  .steps li::before { content: counter(st); position: absolute; left: 4px; top: 15px; width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid var(--amber); color: var(--amber); font-family: 'IBM Plex Mono', monospace; font-size: 13px; display: grid; place-items: center; }
+  .steps b { display: block; color: var(--ink); font-weight: 600; }
+  .steck-head .li { font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--amber); }
+  .steck-body { display: grid; grid-template-columns: 168px 1fr; gap: 28px; align-items: start; }
+  .photo { position: relative; aspect-ratio: 4 / 5; background: #ece6d8; border: 1px solid var(--hairline); display: grid; place-items: center; overflow: hidden; margin-top: 14px; }
+  .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .photo .zoom { position: absolute; inset: 0; cursor: zoom-in; }
+  .lightbox { position: fixed; inset: 0; z-index: 50; background: rgba(20,20,20,0.86); display: grid; place-items: center; padding: 24px; cursor: zoom-out; }
+  .lightbox[hidden] { display: none; }
+  .lightbox img { max-width: min(92vw, 900px); max-height: 90vh; width: auto; height: auto; border: 1px solid var(--hairline); }
+  .ph-note { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--faded); letter-spacing: 0.1em; text-transform: uppercase; }
+  .tokens { border-top: 1px solid var(--hairline); margin-top: 4px; padding: 14px 0 12px; }
+  .tokens summary { cursor: pointer; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink); }
+  .tokens summary::marker { color: var(--amber); }
+  .tok-chart { margin-top: 16px; }
+  .tok-chart svg { width: 100%; height: auto; display: block; overflow: visible; }
+  .tok-note { margin-top: 6px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--faded); }
+  #steckbrief { margin-top: 40px; }
+  /* ---------- offer ---------- */
+  .offer { margin: 64px 0; }
+  .offer-intro { font-size: 1.5rem; font-weight: 600; line-height: 1.25; margin-bottom: 32px; max-width: 22em; }
+  .audit { border: 2px solid var(--ink); padding: 34px 36px 36px; position: relative; }
+  .audit .stamp { position: absolute; top: -16px; right: 24px; margin: 0; background: var(--paper); }
+  .audit-head { font-weight: 700; font-size: clamp(2rem, 5.4vw, 3.3rem); line-height: 1.04; letter-spacing: -0.02em; }
+  .audit-head .accent { color: var(--amber); }
+  .audit-sub { margin-top: 16px; font-size: 1.25rem; font-weight: 600; max-width: 30em; }
+  .audit-body { margin-top: 14px; font-size: 1.12rem; color: #3a362f; max-width: 38em; }
+  .audit-cols { display: grid; grid-template-columns: 1.4fr 1fr; gap: 0 40px; margin-top: 28px; }
+  .price { border-top: 1px solid var(--ink); padding-top: 14px; }
+  .price-num { font-weight: 700; font-size: clamp(2.6rem, 7vw, 3.8rem); line-height: 1; color: var(--amber); letter-spacing: -0.02em; }
+  .price-k { margin-top: 8px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--faded); letter-spacing: 0.06em; line-height: 1.7; }
+  .cta {
+    display: inline-block; margin-top: 26px;
+    font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase;
+    background: var(--amber); color: #fff; border: 1px solid var(--amber); padding: 14px 26px; text-decoration: none;
+    transition: background 0.15s, color 0.15s;
+  }
+  .cta:hover { background: var(--ink); border-color: var(--ink); }
+  .cta.ghost { background: transparent; color: var(--ink); border-color: var(--ink); }
+  .cta.ghost:hover { background: var(--ink); color: var(--paper); }
+  .cta:focus-visible, .hero-link:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+  .more { display: grid; grid-template-columns: 1fr 1fr; border-top: 2px solid var(--ink); margin-top: 40px; }
+  .more-col { padding: 26px 28px 30px; display: flex; flex-direction: column; }
+  .more-col + .more-col { border-left: 1px solid var(--hairline); }
+  .more-col h3 { font-weight: 600; font-size: 1.55rem; line-height: 1.15; }
+  .more-col .sub { margin-top: 6px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: var(--faded); }
+  .more-col p { margin-top: 16px; font-size: 1.08rem; color: #3a362f; }
+  .more-col ol { margin: 14px 0 0 1.2em; font-size: 1.05rem; color: #3a362f; }
+  .more-col ol li { padding: 3px 0; }
+  .more-col .cta { align-self: flex-start; margin-top: auto; }
+  .more-col .spacer { flex: 1; min-height: 22px; }
+  .hero-link { display: inline-block; margin-top: 26px; font-family: 'IBM Plex Mono', monospace; font-size: 14px; letter-spacing: 0.04em; color: var(--ink); text-decoration: none; border-bottom: 2px solid var(--amber); padding-bottom: 2px; }
+
   /* ---------- proof / newsletter ---------- */
   .proof {
     margin: 56px 0;
@@ -409,6 +493,16 @@
     .marginalia::before { width: 160px; }
     .ratio-row { gap: 18px; }
     .footer { flex-direction: column; align-items: flex-start; gap: 8px; }
+    .audit { padding: 28px 20px; }
+    .opts { grid-template-columns: 1fr; }
+    .result { grid-template-columns: 1fr; gap: 12px; padding: 22px 20px; }
+    .steck { padding: 20px 18px 6px; }
+    .steck-body { grid-template-columns: 1fr; gap: 6px; }
+    .photo { width: 140px; }
+    .steck .spec-grid .item:nth-last-child(2) { border-bottom: 1px solid var(--hairline); }
+    .audit-cols, .more { grid-template-columns: 1fr; }
+    .more-col { padding: 22px 4px; }
+    .more-col + .more-col { border-left: 0; border-top: 1px solid var(--hairline); }
   }
 </style>
 </head>
@@ -431,16 +525,47 @@
 
   <section class="hero">
     <h1 class="headline">
-      <span class="de">Ich transformiere keine Unternehmens-Prozesse mit AI und Agents.<br>Ich enable den Einzelnen zu <span class="accent">Peak Performance.</span></span>
-      <span class="en">I don't transform company processes with AI and agents.<br>I enable the individual to reach <span class="accent">peak performance.</span></span>
+      <span class="de">Ich enable den Einzelnen zu <span class="accent">AI&#8209;augmented Peak Performance.</span></span>
+      <span class="en">I enable the individual to reach <span class="accent">AI&#8209;augmented peak performance.</span></span>
     </h1>
     <p class="lede">
       <span class="de">Ich bringe Menschen so weit, dass sie 80&nbsp;% ihrer Arbeit mit AI erledigen — und für die 20&nbsp;%, die wirklich menschlich sind, 80&nbsp;% ihrer Zeit haben.</span>
       <span class="en">I get people to the point where they do 80&nbsp;% of their work with AI — and for the 20&nbsp;% that is genuinely human, they have 80&nbsp;% of their time.</span>
     </p>
+    <a class="hero-link" href="#check"><span class="de">→ 30-Sekunden-Quick-Check: Wie viele Punkte hast du?</span><span class="en">→ 30-second quick check: how many points do you have?</span></a>
   </section>
 
   <hr class="hair">
+
+  <section class="spec" id="steckbrief">
+    <div class="steck">
+      <div class="steck-head">
+        <span class="title"><span class="de">Steckbrief</span><span class="en">Profile</span></span>
+        <a class="li" href="https://www.linkedin.com/in/julius-nischk-7b763527/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </div>
+      <div class="steck-body">
+        <div class="photo">
+          <a href="julius.jpg" class="zoom" id="photo-open" aria-label="Foto vergrößern"><img src="julius.jpg" alt="Julius Nischk" onerror="this.closest('a').remove()"></a>
+          <span class="ph-note"><span class="de">Foto folgt</span><span class="en">Photo coming</span></span>
+        </div>
+      <div class="spec-grid">
+        <div class="item"><div class="k"><span class="de">Tokens verbraucht</span><span class="en">Tokens used</span></div><div class="v big">1.200M</div><div class="k" style="margin-top:2px"><span class="de">nicht behauptet</span><span class="en">not claimed</span></div></div>
+        <div class="item"><div class="k"><span class="de">Gerade im Bau</span><span class="en">Currently building</span></div><div class="v"><span class="de">3 Startups · 2 Apps im App Store</span><span class="en">3 startups · 2 apps in the App Store</span></div></div>
+        <div class="item"><div class="k"><span class="de">Arbeitsalltag</span><span class="en">Daily work</span></div><div class="v"><span class="de">großteils Agentic Coding</span><span class="en">mostly agentic coding</span></div></div>
+        <div class="item"><div class="k"><span class="de">Harness</span><span class="en">Harness</span></div><div class="v"><span class="de">gebaut, nicht gekauft</span><span class="en">built, not bought</span></div></div>
+        <div class="item"><div class="k">Second Brain</div><div class="v"><span class="de">komplette Blaupausen</span><span class="en">complete blueprints</span></div></div>
+        <div class="item"><div class="k"><span class="de">Einsatz</span><span class="en">Scope</span></div><div class="v"><span class="de">unternehmerisch &amp; privat</span><span class="en">business &amp; private</span></div></div>
+        <div class="item"><div class="k"><span class="de">Onboarding</span><span class="en">Onboarding</span></div><div class="v"><span class="de">remote &amp; vor Ort</span><span class="en">remote &amp; on-site</span></div></div>
+        <div class="item"><div class="k"><span class="de">Vorgespräch</span><span class="en">Intro call</span></div><div class="v"><span class="de">selbstverständlich, kostenlos</span><span class="en">free, of course</span></div></div>
+      </div>
+      </div>
+      <details class="tokens">
+        <summary><span class="de">Tokens pro Monat ansehen</span><span class="en">See tokens per month</span></summary>
+        <div class="tok-chart" id="tok-chart"></div>
+        <p class="tok-note"><span class="de">2026 gesamt rund 1.200M Tokens. Monatsverlauf geschätzt.</span><span class="en">About 1,200M tokens in 2026. Monthly split estimated.</span></p>
+      </details>
+    </div>
+  </section>
 
   <section class="goal">
     <div class="kicker"><span class="de">Das Ziel</span><span class="en">The goal</span></div>
@@ -500,41 +625,26 @@
     </p>
   </section>
 
-  <section class="creatures">
-    <div class="kicker"><span class="de">Die Wesen</span><span class="en">The creatures</span></div>
-    <div class="creatures-inner">
-      <blockquote>
-        <span class="de">Jedes Modell ist ein eigenes Wesen — eigenes Temperament, eigene Stärken. Man stellt kein Tier dorthin, wo es nicht hingehört. Es geht darum, sie zu kennen und zu wissen, welches wohin gehört.</span>
-        <span class="en">Every model is its own creature — its own temperament, its own strengths. You don't place an animal where it doesn't belong. It's about knowing them, and knowing which one belongs where.</span>
-      </blockquote>
-    </div>
-    <div class="marginalia">
-      <span class="de">Der Unterschied ist der Punkt.</span>
-      <span class="en">The difference is the point.</span>
-    </div>
-  </section>
-
   <section class="bandwidth">
-    <div class="kicker"><span class="de">Die Bandbreite</span><span class="en">The range</span></div>
-    <p>
-      <span class="de"><span class="strong">Private Modelle, wo es passt.</span> Ich stelle ein Studio hin, ich arbeite mit Private-Mode-AI. Kein Dogma, kein Lock-in. Das Modell, das gerade passt.</span>
-      <span class="en"><span class="strong">Private models, where they fit.</span> I set up a studio, I work with private-mode AI. No dogma, no lock-in. The model that fits, right now.</span>
+    <div class="kicker"><span class="de">Das Setup</span><span class="en">The setup</span></div>
+    <p class="setup-lead">
+      <span class="de">Private Modelle, wo es passt. Cloud, wo es darf.</span>
+      <span class="en">Private models where they fit. Cloud where it's allowed.</span>
     </p>
     <p>
-      <span class="de">Ich baue gerade drei Startups — zwei davon mit echten Apps im App Store. Die Arbeitslast ist konstant, und sie ist zu einem großen Teil Agentic Coding. Die Werkzeuge wechseln schneller als die Wochen:</span>
-      <span class="en">I'm currently building three startups — two with real apps in the App Store. The workload is constant, and a large part of it is agentic coding. The tools change faster than the weeks:</span>
+      <span class="de">Am liebsten arbeiten wir auf dem Mac. Ein Studio muss es nicht sein: Ein Mac mini oder dein MacBook reicht. Darauf richten wir private AI ein, entweder direkt auf dem Rechner oder über einen Account wie Private Mode, angebunden per API. Welcher Harness dazukommt, entscheidet nur eine Frage: Darf es ins Netz?</span>
+      <span class="en">We prefer to work on a Mac. It doesn't have to be a Studio: a Mac mini or your MacBook will do. On it we set up private AI, either right on the machine or through an account like Private Mode, connected via API. Which harness comes on top depends on one question only: may it go online?</span>
     </p>
-    <div class="bw-log">opencl → hermes → claude → claude-code → cowork → codex → grokboard → …</div>
     <div class="bw-list">
-      <div class="bw-row"><span class="tag"><span class="de">Rechner</span><span class="en">Machine</span></span><span class="val">Mac Studio</span></div>
-      <div class="bw-row"><span class="tag"><span class="de">Lokal &amp; privat</span><span class="en">Local &amp; private</span></span><span class="val">Ollama · Private Mode AI · MLX · GLM · Qwen · DeepSeek</span></div>
-      <div class="bw-row"><span class="tag"><span class="de">Harness · Agentic Coding</span><span class="en">Harness · agentic coding</span></span><span class="val">Hermes · Claude Code · Codex · Pi</span></div>
-      <div class="bw-row"><span class="tag"><span class="de">Cloud</span><span class="en">Cloud</span></span><span class="val">OpenAI · Claude</span></div>
-      <div class="bw-row"><span class="tag"><span class="de">Media</span><span class="en">Media</span></span><span class="val">Higgsfield</span></div>
+      <div class="bw-row"><span class="tag"><span class="de">Rechner</span><span class="en">Machine</span></span><span class="val"><span class="de">am liebsten Mac · Studio, mini oder MacBook</span><span class="en">ideally a Mac · Studio, mini or MacBook</span></span></div>
+      <div class="bw-row"><span class="tag"><span class="de">Lokal auf dem Desktop</span><span class="en">Local on the desktop</span></span><span class="val">Ollama · MLX · GLM · Qwen · DeepSeek</span></div>
+      <div class="bw-row"><span class="tag"><span class="de">Privat per API</span><span class="en">Private via API</span></span><span class="val">Private Mode AI</span></div>
+      <div class="bw-row"><span class="tag"><span class="de">Muss privat bleiben</span><span class="en">Must stay private</span></span><span class="val"><span class="de">privater Harness · Pi oder Hermes</span><span class="en">private harness · Pi or Hermes</span></span></div>
+      <div class="bw-row"><span class="tag"><span class="de">Darf ins Netz</span><span class="en">May go online</span></span><span class="val">Claude · Claude Code · Codex · Grok</span></div>
     </div>
     <p class="bw-quote">
-      <span class="de">Wer an einem Modell hängt, hat die Wechsel nicht verstanden. <span class="accent">Kein Modell ist eine Religion.</span></span>
-      <span class="en">Anyone who clings to one model hasn't understood the switching. <span class="accent">No model is a religion.</span></span>
+      <span class="de">Der Harness ist Werkzeug, keine Weltanschauung. <span class="accent">Kein Modell ist eine Religion.</span></span>
+      <span class="en">The harness is a tool, not a worldview. <span class="accent">No model is a religion.</span></span>
     </p>
   </section>
 
@@ -552,25 +662,98 @@
     </p>
   </section>
 
-  <section class="spec">
-    <div class="kicker"><span class="de">Die Fakten</span><span class="en">The facts</span></div>
-    <div class="spec-grid">
-      <div class="item"><div class="k"><span class="de">Tokens verbraucht</span><span class="en">Tokens used</span></div><div class="v big">600M</div><div class="k" style="margin-top:2px"><span class="de">nicht behauptet</span><span class="en">not claimed</span></div></div>
-      <div class="item"><div class="k"><span class="de">Harness</span><span class="en">Harness</span></div><div class="v"><span class="de">gebaut, nicht gekauft</span><span class="en">built, not bought</span></div></div>
-      <div class="item"><div class="k"><span class="de">Buchbar</span><span class="en">Bookable</span></div><div class="v"><span class="de">tageweise</span><span class="en">by the day</span></div></div>
-      <div class="item"><div class="k"><span class="de">Start</span><span class="en">Start</span></div><div class="v"><span class="de">sofort möglich</span><span class="en">immediately</span></div></div>
-      <div class="item"><div class="k"><span class="de">Vorgespräch</span><span class="en">Intro call</span></div><div class="v"><span class="de">selbstverständlich, kostenlos</span><span class="en">free, of course</span></div></div>
-      <div class="item"><div class="k">Second Brain</div><div class="v"><span class="de">komplette Blaupausen</span><span class="en">complete blueprints</span></div></div>
-      <div class="item"><div class="k"><span class="de">Onboarding</span><span class="en">Onboarding</span></div><div class="v"><span class="de">remote &amp; vor Ort</span><span class="en">remote &amp; on-site</span></div></div>
-      <div class="item"><div class="k"><span class="de">Einsatz</span><span class="en">Scope</span></div><div class="v"><span class="de">unternehmerisch &amp; privat</span><span class="en">business &amp; private</span></div></div>
+  <section class="check" id="check">
+    <div class="kicker"><span class="de">30-Sekunden-Quick-Check</span><span class="en">30-second quick check</span></div>
+    <h2 class="check-head">
+      <span class="de">15 Punkte sind möglich. Wie viele hast du?</span>
+      <span class="en">15 points are possible. How many do you have?</span>
+    </h2>
+    <p class="check-for">
+      <span class="de">Fünf Fragen zu AI auf deinem eigenen Rechner, je bis zu 3 Punkte. Für alle, die noch keinen eigenen Agenten haben. Und für alle, die einen haben und nicht zufrieden sind. Beruflich oder privat, vom CEO bis zum Ruhestand.</span>
+      <span class="en">Five questions about AI on your own computer, up to 3 points each. For everyone who doesn't have their own agent yet. And for everyone who has one and isn't happy with it. Work or private, from CEO to retirement.</span>
+    </p>
+    <form id="quiz"></form>
+    <div class="result" id="result" hidden>
+      <div class="score"><span id="r-score"></span><small>/ 15</small></div>
+      <div>
+        <p class="r-head" id="r-head"></p>
+        <p class="r-txt" id="r-txt"></p>
+        <p class="r-gap" id="r-gap"></p>
+        <a class="cta" href="#offer" id="r-cta"></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="offer" id="offer">
+    <div class="audit" id="audit">
+      <div class="stamp"><span class="de">Festpreis</span><span class="en">Fixed price</span></div>
+      <div class="kicker" style="margin-bottom:14px"><span class="de">Der Einstieg · AI-Kickstart</span><span class="en">The entry point · AI kickstart</span></div>
+      <h2 class="audit-head">Borrow my brain.<br><span class="accent">Build your own.</span></h2>
+      <p class="audit-sub">
+        <span class="de">Du leihst dir meinen Kopf und baust dir dein eigenes Second Brain.</span>
+        <span class="en">You borrow my brain and build your own second brain.</span>
+      </p>
+      <p class="audit-body">
+        <span class="de">Was wir machen, steht oben unter „Das Setup“. Du kannst das alles nachbauen, und wenn es klappt, umso besser. Wenn du lieber willst, dass es einfach läuft, machen wir es zusammen.</span>
+        <span class="en">What we do is listed above under “The setup”. You can rebuild all of it yourself, and if that works, great. If you'd rather have it simply run, we do it together.</span>
+      </p>
+      <div class="audit-cols">
+        <ol class="steps">
+          <li><b><span class="de">Wir richten deinen Agenten ein.</span><span class="en">We set up your agent.</span></b>
+            <span class="de">Auf deinem Mac, privat, wo es privat bleiben muss.</span><span class="en">On your Mac, private where it has to stay private.</span></li>
+          <li><b><span class="de">Dein Agent macht das Audit.</span><span class="en">Your agent runs the audit.</span></b>
+            <span class="de">Er fragt dich nach Zielen, Arbeit und Daten. Du antwortest.</span><span class="en">It asks about your goals, work and data. You answer.</span></li>
+          <li><b><span class="de">Du legst los.</span><span class="en">You get going.</span></b>
+            <span class="de">Die erste echte Aufgabe ist gelöst, der Fahrplan steht.</span><span class="en">The first real task is done, the roadmap is set.</span></li>
+        </ol>
+        <div class="price">
+          <div class="price-num">3.000&nbsp;€</div>
+          <div class="price-k">
+            <span class="de">Festpreis, zzgl. MwSt.<br>Per Screen Sharing oder vor Ort:<br>in Berlin ohne Aufpreis,<br>sonst zzgl. Reisekosten.</span>
+            <span class="en">Fixed price, plus VAT.<br>Via screen sharing or on-site:<br>in Berlin at no extra cost,<br>elsewhere plus travel.</span>
+          </div>
+          <a class="cta" href="#contact" data-topic="audit"><span class="de">Kickstart-Termin vereinbaren</span><span class="en">Book a kickstart</span></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="more">
+      <div class="more-col">
+        <div class="kicker" style="margin-bottom:10px"><span class="de">Danach · für Einzelne</span><span class="en">Next · for individuals</span></div>
+        <h3><span class="de">AI-Enablement in 2–3 Tagen</span><span class="en">AI enablement in 2–3 days</span></h3>
+        <div class="sub"><span class="de">z. B. für CEOs und CFOs · tageweise buchbar</span><span class="en">e.g. for CEOs and CFOs · bookable by the day</span></div>
+        <p>
+          <span class="de">Ich richte alles ein, wir arbeiten an deinen echten Aufgaben, bis es sitzt. Du bekommst ein Workbook und ein Playbook für deinen Alltag. Privacy-first.</span>
+          <span class="en">I set everything up, and we work on your real tasks until it sticks. You get a workbook and a playbook for your day-to-day. Privacy-first.</span>
+        </p>
+        <div class="spacer"></div>
+        <a class="cta ghost" href="#contact" data-topic="enablement"><span class="de">Enablement anfragen</span><span class="en">Ask about enablement</span></a>
+      </div>
+      <div class="more-col">
+        <div class="kicker" style="margin-bottom:10px"><span class="de">Dranbleiben · für alle im Team</span><span class="en">Keep going · for everyone on the team</span></div>
+        <h3>Weekly AI Coaching</h3>
+        <div class="sub"><span class="de">1 Stunde pro Woche · remote, auf Wunsch vor Ort</span><span class="en">1 hour a week · remote, on-site on request</span></div>
+        <p>
+          <span class="de">Keine Prozesse, sondern Menschen, die jede Woche besser werden. Jede Session folgt vier Fragen:</span>
+          <span class="en">No processes, just people getting better every week. Every session follows four questions:</span>
+        </p>
+        <ol>
+          <li><span class="de">Was hast du diese Woche gemacht?</span><span class="en">What did you do this week?</span></li>
+          <li><span class="de">Was ist aus letzter Woche geworden?</span><span class="en">What came of last week?</span></li>
+          <li><span class="de">Was hast du mit AI gelöst?</span><span class="en">What did you solve with AI?</span></li>
+          <li><span class="de">Wo bist du hängen geblieben?</span><span class="en">Where did you get stuck?</span></li>
+        </ol>
+        <div class="spacer"></div>
+        <a class="cta ghost" href="#contact" data-topic="coaching"><span class="de">Coaching anfragen</span><span class="en">Ask about coaching</span></a>
+      </div>
     </div>
   </section>
 
   <section class="proof">
     <div class="kicker"><span class="de">Der Beweis</span><span class="en">The proof</span></div>
     <p class="lede-mini">
-      <span class="de">Kein Newsletter, der zuspammt. Ein Beweisstück. Einmal die Woche: wie ich diese Wesen wirklich bändige — hands-on, im Jetzt, keine Floskeln. Melde dich an und sieh selbst.</span>
-      <span class="en">Not a newsletter that spams. A proof piece. Once a week: how I actually tame these creatures — hands-on, in the now, no fluff. Sign up and see for yourself.</span>
+      <span class="de">Kein Newsletter, der zuspammt. Ein Beweisstück. Einmal die Woche: wie ich mit diesen Modellen wirklich arbeite — hands-on, im Jetzt, keine Floskeln. Melde dich an und sieh selbst.</span>
+      <span class="en">Not a newsletter that spams. A proof piece. Once a week: how I actually work with these models — hands-on, in the now, no fluff. Sign up and see for yourself.</span>
     </p>
     <form class="newsletter-form" id="newsletter-form" action="https://buttondown.com/api/emails/embed-subscribe/krafting-ai" method="post" target="_blank">
       <input type="email" name="email" required placeholder="you@example.com" aria-label="E-Mail">
@@ -580,7 +763,7 @@
     <div class="form-note" id="newsletter-note"><span class="de">Danach kommt eine Bestätigungs-Mail — erst damit bist du drin.</span><span class="en">A confirmation email follows — that's what completes your signup.</span></div>
   </section>
 
-  <section class="contact">
+  <section class="contact" id="contact">
     <div class="kicker">Kontakt</div>
     <div class="contact-grid">
       <div>
@@ -600,6 +783,15 @@
         <div class="field">
           <label for="c-email"><span class="de">E-Mail</span><span class="en">Email</span></label>
           <input id="c-email" type="email" required>
+        </div>
+        <div class="field">
+          <label for="c-topic"><span class="de">Worum geht es?</span><span class="en">What is it about?</span></label>
+          <select id="c-topic">
+            <option value="audit">AI-Kickstart</option>
+            <option value="enablement">AI-Enablement</option>
+            <option value="coaching">Weekly AI Coaching</option>
+            <option value="other">Etwas anderes</option>
+          </select>
         </div>
         <div class="field">
           <label for="c-scope"><span class="de">Arbeit, privat oder beides?</span><span class="en">Work, private, or both?</span></label>
@@ -626,9 +818,12 @@
 
 </div>
 
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-label="Foto"><img src="julius.jpg" alt="Julius Nischk"></div>
+
 <script>
   (function () {
     var SCOPE = { de: ['Arbeit', 'Privat', 'Beides'], en: ['Work', 'Private', 'Both'] };
+    var TOPIC = { de: ['AI-Kickstart', 'AI-Enablement', 'Weekly AI Coaching', 'Etwas anderes'], en: ['AI kickstart', 'AI enablement', 'Weekly AI coaching', 'Something else'] };
     var CONTACT_EMAIL = 'juliusnischk@icloud.com';
 
     function setLang(lang) {
@@ -637,6 +832,8 @@
       var opts = document.querySelectorAll('#c-scope option');
       var labels = SCOPE[lang];
       for (var i = 0; i < opts.length; i++) { opts[i].textContent = labels[i]; }
+      var t = document.querySelectorAll('#c-topic option');
+      for (var j = 0; j < t.length; j++) { t[j].textContent = TOPIC[lang][j]; }
     }
 
     document.getElementById('lang-toggle').addEventListener('click', function () {
@@ -645,15 +842,152 @@
 
     setLang((function () { try { return localStorage.getItem('crafting-lang') || 'de'; } catch (e) { return 'de'; } })());
 
+    var ctas = document.querySelectorAll('[data-topic]');
+    for (var k = 0; k < ctas.length; k++) {
+      ctas[k].addEventListener('click', function () { document.getElementById('c-topic').value = this.getAttribute('data-topic'); });
+    }
+
+
+
+    // ---------- tokens per month (EDIT: real numbers, millions) ----------
+    var TOK = [['Jan', 50], ['Feb', 55], ['Mär', 60], ['Apr', 68], ['Mai', 75], ['Jun', 82], ['Jul', 90], ['Aug', 100], ['Sep', 115], ['Okt', 140], ['Nov', 170], ['Dez', 195]];
+    function drawTok() {
+      var el = document.getElementById('tok-chart'); if (!el) return;
+      var W = 600, H = 170, pl = 8, pr = 8, pt = 22, pb = 24, max = 0, i;
+      for (i = 0; i < TOK.length; i++) max = Math.max(max, TOK[i][1]);
+      var x = function (k) { return pl + k * (W - pl - pr) / (TOK.length - 1); };
+      var y = function (v) { return pt + (1 - v / max) * (H - pt - pb); };
+      var d = '', area = '', lab = '';
+      for (i = 0; i < TOK.length; i++) {
+        d += (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(TOK[i][1]).toFixed(1);
+        lab += '<text x="' + x(i) + '" y="' + (H - 6) + '" text-anchor="middle" font-size="11" fill="#9a938a" font-family="IBM Plex Mono, monospace">' + TOK[i][0] + '</text>';
+      }
+      area = d + 'L' + x(TOK.length - 1) + ' ' + (H - pb) + 'L' + x(0) + ' ' + (H - pb) + 'Z';
+      var last = TOK[TOK.length - 1];
+      el.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Tokens pro Monat">' +
+        '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + (H - pb) + '" y2="' + (H - pb) + '" stroke="#ddd6c7"/>' +
+        '<path d="' + area + '" fill="rgba(217,119,6,0.10)"/>' +
+        '<path d="' + d + '" fill="none" stroke="#d97706" stroke-width="2.5" stroke-linejoin="round"/>' +
+        '<circle cx="' + x(TOK.length - 1) + '" cy="' + y(last[1]) + '" r="4" fill="#d97706"/>' +
+        '<text x="' + (x(TOK.length - 1) - 8) + '" y="' + (y(last[1]) - 10) + '" text-anchor="end" font-size="13" fill="#141414" font-family="IBM Plex Mono, monospace">' + last[1] + 'M</text>' +
+        lab + '</svg>';
+    }
+    drawTok();
+
+
+    // ---------- photo lightbox ----------
+    var lb = document.getElementById('lightbox'), po = document.getElementById('photo-open');
+    if (po && lb) {
+      po.addEventListener('click', function (e) { e.preventDefault(); lb.hidden = false; });
+      lb.addEventListener('click', function () { lb.hidden = true; });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') lb.hidden = true; });
+    }
+
+    // ---------- self-check ----------
+    var Q = [
+      { k: { de: 'Nutzung', en: 'Use' },
+        q: { de: 'Wie nutzt du AI heute?', en: 'How do you use AI today?' },
+        o: [ { de: 'Kaum oder gar nicht', en: 'Hardly or not at all' },
+             { de: 'Ab und zu einen Chat im Browser', en: 'Now and then, a chat in the browser' },
+             { de: 'Täglich, für viele Aufgaben', en: 'Daily, for many tasks' },
+             { de: 'Sie erledigt Aufgaben selbstständig für mich', en: 'It does tasks for me on its own' } ] },
+      { k: { de: 'Zugriff auf deinen Rechner', en: 'Access to your computer' },
+        q: { de: 'Kommt deine AI an deine Dateien, Mails und Termine?', en: 'Can your AI reach your files, mail and calendar?' },
+        o: [ { de: 'Nein', en: 'No' },
+             { de: 'Nur, wenn ich etwas hineinkopiere oder hochlade', en: 'Only when I paste or upload something' },
+             { de: 'Teilweise, über einzelne Verbindungen', en: 'Partly, through a few connections' },
+             { de: 'Ja, ein Agent arbeitet direkt auf meinem Rechner', en: 'Yes, an agent works right on my computer' } ] },
+      { k: { de: 'Privatsphäre', en: 'Privacy' },
+        q: { de: 'Weißt du, welche deiner Daten in die Cloud dürfen?', en: 'Do you know which of your data may go to the cloud?' },
+        o: [ { de: 'Darüber habe ich noch nicht nachgedacht', en: "I haven't thought about it" },
+             { de: 'Ungefähr, aber ich bin unsicher', en: "Roughly, but I'm unsure" },
+             { de: 'Ja, aber ich habe keine private Lösung', en: "Yes, but I don't have a private setup" },
+             { de: 'Ja, Privates läuft lokal oder privat', en: 'Yes, private things run locally or privately' } ] },
+      { k: { de: 'Gedächtnis', en: 'Memory' },
+        q: { de: 'Kennt deine AI dich und deine Arbeit?', en: 'Does your AI know you and your work?' },
+        o: [ { de: 'Nein, ich fange jedes Mal von vorn an', en: 'No, I start from scratch every time' },
+             { de: 'Ein paar gespeicherte Anweisungen', en: 'A few saved instructions' },
+             { de: 'Projekte und Notizen, die ich pflege', en: 'Projects and notes I maintain' },
+             { de: 'Ein Second Brain, das mitwächst', en: 'A second brain that grows with me' } ] },
+      { k: { de: 'Wirkung', en: 'Impact' },
+        q: { de: 'Wie viel Zeit spart dir AI pro Woche?', en: 'How much time does AI save you per week?' },
+        o: [ { de: 'Keine', en: 'None' },
+             { de: 'Weniger als eine Stunde', en: 'Less than an hour' },
+             { de: 'Ein paar Stunden', en: 'A few hours' },
+             { de: 'Einen Tag oder mehr', en: 'A day or more' } ] }
+    ];
+    var R = [
+      { max: 5,  h: { de: 'Du stehst am Anfang.', en: "You're at the start." },
+        t: { de: 'Genau dafür ist der Kickstart gemacht: einmal richtig einrichten, dann läuft es.', en: "That's exactly what the kickstart is for: set it up properly once, then it runs." },
+        c: { de: 'Zum Kickstart', en: 'See the kickstart' }, href: '#offer' },
+      { max: 10, h: { de: 'Du hast angefangen. Es trägt noch nicht.', en: "You've started. It doesn't carry yet." },
+        t: { de: 'Die Grundlagen sind da, aber dir fehlt ein Agent, der wirklich für dich arbeitet. Der Kickstart schließt die Lücke.', en: "The basics are there, but you're missing an agent that really works for you. The kickstart closes the gap." },
+        c: { de: 'Zum Kickstart', en: 'See the kickstart' }, href: '#offer' },
+      { max: 15, h: { de: 'Du bist schon weit.', en: "You're already far along." },
+        t: { de: 'Vielleicht reicht ein Gespräch oder das Weekly Coaching, um dranzubleiben.', en: 'A conversation or the weekly coaching may be all you need to keep going.' },
+        c: { de: 'Kostenloses Vorgespräch', en: 'Free intro call' }, href: '#contact' }
+    ];
+    var quiz = document.getElementById('quiz');
+    function lang() { return document.documentElement.lang === 'en' ? 'en' : 'de'; }
+    function esc(x) { return x.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+    function renderQuiz() {
+      var L = lang(), html = '', picked = [];
+      for (var i = 0; i < Q.length; i++) {
+        var c = quiz.querySelector('input[name="q' + i + '"]:checked');
+        picked.push(c ? c.value : null);
+      }
+      for (var i = 0; i < Q.length; i++) {
+        html += '<fieldset class="q"><legend><span class="n">' + (i + 1) + ' / ' + Q.length + ' · ' + esc(Q[i].k[L]) + '</span>' + esc(Q[i].q[L]) + '</legend><div class="opts">';
+        for (var j = 0; j < Q[i].o.length; j++) {
+          html += '<label><input type="radio" name="q' + i + '" value="' + j + '"' + (picked[i] === String(j) ? ' checked' : '') + '><span>' + esc(Q[i].o[j][L]) + '</span></label>';
+        }
+        html += '</div></fieldset>';
+      }
+      quiz.innerHTML = html;
+      score();
+    }
+    function score() {
+      var L = lang(), sum = 0, n = 0, low = null;
+      for (var i = 0; i < Q.length; i++) {
+        var c = quiz.querySelector('input[name="q' + i + '"]:checked');
+        if (!c) continue;
+        n++; var v = +c.value; sum += v;
+        if (low === null || v < low.v) low = { i: i, v: v };
+      }
+      var box = document.getElementById('result');
+      if (n < Q.length) { box.hidden = true; return; }
+      var r = R[0]; for (var k = 0; k < R.length; k++) { if (sum <= R[k].max) { r = R[k]; break; } }
+      document.getElementById('r-score').textContent = sum;
+      document.getElementById('r-head').textContent = r.h[L];
+      document.getElementById('r-txt').textContent = r.t[L];
+      var gap = document.getElementById('r-gap');
+      gap.innerHTML = low.v < 3 ? (L === 'de' ? 'Am meisten fehlt dir: ' : 'What you lack most: ') + '<b>' + esc(Q[low.i].k[L]) + '</b>' : '';
+      var cta = document.getElementById('r-cta');
+      cta.textContent = r.c[L]; cta.setAttribute('href', r.href);
+      var msg = document.getElementById('c-msg');
+      if (msg && (!msg.value || msg.getAttribute('data-auto'))) {
+        msg.value = (L === 'de' ? 'Mein Quick-Check: ' : 'My quick check: ') + sum + '/15' + (low.v < 3 ? ' · ' + Q[low.i].k[L] : '');
+        msg.setAttribute('data-auto', '1');
+      }
+      box.hidden = false;
+    }
+    quiz.addEventListener('change', score);
+    document.getElementById('c-msg').addEventListener('input', function () { this.removeAttribute('data-auto'); });
+    document.getElementById('r-cta').addEventListener('click', function () { document.getElementById('c-topic').value = 'audit'; });
+    renderQuiz();
+    document.getElementById('lang-toggle').addEventListener('click', renderQuiz);
+
     // Contact — mailto fallback (no backend yet)
     document.getElementById('contact-form').addEventListener('submit', function (e) {
       e.preventDefault();
       var name = document.getElementById('c-name').value;
       var email = document.getElementById('c-email').value;
       var scope = document.getElementById('c-scope').value;
+      var topicEl = document.getElementById('c-topic');
+      var topic = topicEl.options[topicEl.selectedIndex].textContent;
       var msg = document.getElementById('c-msg').value;
-      var subject = encodeURIComponent('Krafting AI — Anfrage von ' + name);
-      var body = encodeURIComponent('Name: ' + name + '\nE-Mail: ' + email + '\nUmfang: ' + scope + '\n\n' + msg);
+      var subject = encodeURIComponent('Krafting AI — ' + topic + ' — ' + name);
+      var body = encodeURIComponent('Name: ' + name + '\nE-Mail: ' + email + '\nThema: ' + topic + '\nUmfang: ' + scope + '\n\n' + msg);
       window.location.href = 'mailto:' + CONTACT_EMAIL + '?subject=' + subject + '&body=' + body;
       var note = document.getElementById('contact-note');
       note.textContent = document.documentElement.lang === 'de'
