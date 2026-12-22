@@ -4,6 +4,8 @@ body { isolation: isolate; }
 .sheet { position: relative; z-index: 1; }
 #gravity-mesh { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; opacity: .76; }
 .chapter { position: relative; scroll-snap-align: start; scroll-margin-top: 40px; margin: 0 !important; padding: 70px 0 90px; }
+/* No snapping on the last chapter, or it pulls the page back up from the footer. */
+#contact { scroll-snap-align: none; }
 .chapter + .chapter { border-top: 1px solid var(--hairline); }
 .chapter:focus { outline: none; }
 .chapter-caption { display: flex; align-items: center; gap: 18px; font: 11px 'IBM Plex Mono', monospace; text-transform: uppercase; letter-spacing: .16em; margin-bottom: 36px; color: #71695e; }
