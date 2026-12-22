@@ -47,13 +47,13 @@ class SiteTests(unittest.TestCase):
     def test_no_remote_autoload_resources(self):
         for tag, a in self.doc.nodes:
             if tag in ('script', 'img', 'iframe', 'link'):
-                url = a.get('src', a.get('href', ''))
+                url = a.get('src', a.get('href', '')).split('?')[0]
                 self.assertFalse(url.startswith(('https://', 'http://', '//')), url)
 
     def test_local_resources_exist(self):
         for tag, a in self.doc.nodes:
             if tag in ('script', 'img', 'link'):
-                url = a.get('src', a.get('href', ''))
+                url = a.get('src', a.get('href', '')).split('?')[0]
                 if url and not url.startswith(('data:', 'http', '//', '#')):
                     self.assertTrue((ROOT / url).is_file(), url)
 
@@ -79,6 +79,11 @@ class SiteTests(unittest.TestCase):
             self.assertIn('mailto:julius@krafting.ai', text, name)
             self.assertNotIn('icloud', text.lower(), name)
         self.assertIn("CONTACT_EMAIL = 'julius@krafting.ai'", self.html)
+
+    def test_no_scroll_snapping(self):
+        # Snapping pulls the page away from the footer in tall windows.
+        for name in ('experience.css', 'index.html'):
+            self.assertNotIn('scroll-snap', (ROOT / name).read_text())
 
     def test_existing_forms_and_offer_preserved(self):
         ids = {a.get('id') for t, a in self.doc.nodes}
