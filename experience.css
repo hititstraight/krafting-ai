@@ -1,0 +1,99 @@
+/* Progressive enhancement: the document stays readable without scripts. */
+html { scroll-behavior: smooth; scroll-snap-type: y proximity; scroll-padding-top: 40px; }
+body { isolation: isolate; }
+.sheet { position: relative; z-index: 1; }
+#gravity-mesh { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; opacity: .76; }
+.chapter { position: relative; scroll-snap-align: start; scroll-margin-top: 40px; margin: 0 !important; padding: 70px 0 90px; }
+.chapter + .chapter { border-top: 1px solid var(--hairline); }
+.chapter:focus { outline: none; }
+.chapter-caption { display: flex; align-items: center; gap: 18px; font: 11px 'IBM Plex Mono', monospace; text-transform: uppercase; letter-spacing: .16em; margin-bottom: 36px; color: #71695e; }
+.chapter-number { color: var(--amber); font-size: 10px; border-bottom: 1px solid var(--amber); padding: 0 0 6px; }
+.hero { min-height: calc(100svh - 150px); display: flex; flex-direction: column; justify-content: center; scroll-snap-align: none; }
+.brain-teaser { font: 500 14px 'IBM Plex Mono', monospace; margin-bottom: 24px; }
+.brain-teaser em { color: var(--amber); font-style: normal; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; }
+.hero-actions .cta { margin-top: 20px; }
+.scroll-hint { display: inline-flex; gap: 30px; align-items: center; align-self: flex-start; margin-top: 48px; color: #71695e; text-decoration: none; font: 10px 'IBM Plex Mono', monospace; letter-spacing: .15em; text-transform: uppercase; }
+.scroll-hint > span:last-child { color: var(--amber); font-size: 24px; }
+.chapter-nav { position: fixed; right: max(16px, calc((100vw - 1200px) / 2)); top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; z-index: 15; }
+.chapter-dot { position: relative; width: 44px; height: 44px; display: grid; place-items: center; text-decoration: none; }
+.dot-mark { width: 6px; height: 6px; border-radius: 50%; border: 1px solid #857c6f; background: var(--paper); transition: transform .25s, background .25s, box-shadow .25s; }
+.chapter-dot::after { content: ''; position: absolute; top: 28px; height: 32px; width: 1px; background: var(--hairline); z-index: -1; }
+.chapter-dot:last-child::after { display: none; }
+.chapter-dot[aria-current="location"] .dot-mark { background: var(--amber); border-color: var(--amber); transform: scale(1.7); box-shadow: 0 0 0 4px rgba(217,119,6,.1); }
+.dot-label { position: absolute; right: 42px; white-space: nowrap; padding: 7px 10px; background: var(--paper); border: 1px solid var(--hairline); color: var(--ink); font: 10px 'IBM Plex Mono', monospace; letter-spacing: .06em; opacity: 0; transform: translateX(6px); transition: opacity .2s, transform .2s; pointer-events: none; }
+.chapter-dot:hover .dot-label, .chapter-dot:focus-visible .dot-label { opacity: 1; transform: none; }
+.chapter-dot:focus-visible { outline: 1px solid var(--amber); outline-offset: -3px; border-radius: 50%; }
+.mobile-chapters { display: none; }
+.reading-progress { position: fixed; left: 0; top: 0; height: 2px; width: 100%; z-index: 25; pointer-events: none; }
+.reading-progress span { display: block; width: 100%; height: 100%; background: var(--amber); transform: scaleX(var(--read-progress, 0)); transform-origin: left; }
+.will-reveal { opacity: 0; transform: translateY(28px); filter: blur(2px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1), filter .8s; }
+.will-reveal.is-revealed { opacity: 1; transform: none; filter: none; }
+.cta, .submit { transition: background .2s, color .2s, transform .2s, box-shadow .2s; }
+.cta:hover, .submit:hover { transform: translateY(-2px); box-shadow: 0 5px 16px rgba(20,20,20,.1); }
+.working > section:first-of-type { margin-top: 0; }
+.working .goal { margin-bottom: 64px; }
+.proof.chapter { max-width: none; border-left: 0; border-right: 0; border-bottom: 0; }
+.proof .lede-mini { max-width: 40em; }
+.booking-panel { border-top: 2px solid var(--ink); border-bottom: 1px solid var(--hairline); padding: 34px 0; display: grid; grid-template-columns: 128px 1fr; gap: 32px; margin-bottom: 48px; }
+.booking-panel h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 600; line-height: 1.12; }
+.booking-panel p:not(.service-note) { font-size: 1.15rem; color: #3a362f; margin-top: 18px; max-width: 32em; }
+.booking-mark { position: relative; align-self: start; width: 120px; height: 120px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--amber); }
+.booking-mark > span:first-child { font-size: 54px; line-height: 1; }
+.booking-mark small { font: 10px 'IBM Plex Mono', monospace; letter-spacing: .2em; margin-top: 6px; }
+.orbit { position: absolute; inset: 0; border: 1px solid var(--hairline); border-radius: 50%; transform: rotate(-24deg) scaleX(.8); }
+.orbit::after { content: ''; position: absolute; top: 12px; right: 12px; width: 5px; height: 5px; background: var(--amber); border-radius: 50%; }
+.service-note { font: 11px/1.7 'IBM Plex Mono', monospace; color: #71695e; margin-top: 16px; max-width: 55em; }
+.service-note a { color: inherit; text-underline-offset: 3px; }
+.sender { font: 12px 'IBM Plex Mono', monospace; margin-top: 24px; color: var(--ink); }
+.contact-alternative { font-size: 1.02rem; color: #71695e; margin-top: 14px; }
+.contact-email { overflow-wrap: anywhere; }
+.footer { align-items: flex-start; flex-wrap: wrap; font-size: 1rem; }
+.footer-identity { font: 11px/1.8 'IBM Plex Mono', monospace; color: #71695e; }
+.footer-identity address { font-style: normal; }
+.footer-identity a { color: var(--ink); text-underline-offset: 3px; }
+.footer-identity nav { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 12px; }
+.skip-link { position: fixed; left: 12px; top: -100px; z-index: 100; background: var(--paper); color: var(--ink); padding: 12px; border: 2px solid var(--amber); }
+.skip-link:focus { top: 12px; }
+/* Same quiet identity for legal pages; no external embeds or scripts needed. */
+.legal-page { background: var(--paper, #fbf9f4); color: var(--ink, #141414); font: 18px/1.65 'Fraunces', Georgia, serif; margin: 0; }
+.legal-sheet { max-width: 760px; padding: 48px 24px 80px; margin: auto; }
+.legal-sheet h1 { font-weight: 600; line-height: 1.1; font-size: clamp(2.2rem, 6vw, 3.5rem); margin: 48px 0 32px; }
+.legal-sheet h2 { font-size: 1.3rem; line-height: 1.3; margin-top: 32px; }
+.legal-sheet p, .legal-sheet ul, .legal-sheet address { margin: 14px 0; }
+.legal-sheet address { font-style: normal; }
+.legal-sheet a { color: inherit; text-underline-offset: 4px; }
+.legal-sheet header, .legal-sheet footer { font: 12px/1.8 'IBM Plex Mono', monospace; }
+.legal-sheet footer { border-top: 1px solid #ddd6c7; margin-top: 40px; padding-top: 20px; display: flex; gap: 24px; flex-wrap: wrap; }
+@media (max-width: 1100px) {
+  .sheet { padding-right: 70px; }
+  .chapter-nav { right: 8px; }
+}
+@media (max-width: 720px) {
+  html { scroll-padding-top: 76px; scroll-snap-type: none; }
+  .sheet { padding: 80px 20px 52px; }
+  .chapter { padding: 42px 0 52px; scroll-margin-top: 76px; }
+  .hero { min-height: auto; }
+  .chapter-caption { margin-bottom: 26px; }
+  .chapter-nav { display: none; }
+  .mobile-chapters { display: flex; position: fixed; top: 0; inset-inline: 0; align-items: center; justify-content: space-between; padding: 12px 20px; gap: 16px; background: rgba(251,249,244,.96); border-bottom: 1px solid var(--hairline); z-index: 20; backdrop-filter: blur(12px); }
+  .mobile-chapters label { font: 10px 'IBM Plex Mono', monospace; letter-spacing: .14em; color: #71695e; text-transform: uppercase; }
+  .mobile-chapters select { max-width: 74%; min-height: 36px; border: 0; color: var(--ink); background: transparent; font: 12px 'IBM Plex Mono', monospace; }
+  .brain-teaser { font-size: 11px; }
+  .hero-actions { gap: 0; flex-direction: column; align-items: flex-start; }
+  .hero-actions .cta { margin-top: 12px; }
+  .scroll-hint { margin-top: 30px; }
+  .booking-panel { grid-template-columns: 1fr; gap: 22px; }
+  .booking-mark { width: 82px; height: 82px; }
+  .booking-mark > span:first-child { font-size: 36px; }
+  .booking-panel .cta { padding: 14px 16px; font-size: 11px; }
+  .footer { margin-top: 28px; gap: 24px; }
+}
+@media (hover: none), (pointer: coarse) { #gravity-mesh { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; scroll-snap-type: none; }
+  #gravity-mesh { display: none; }
+  .will-reveal, .will-reveal.is-revealed { opacity: 1; transform: none; filter: none; transition: none; }
+  .cta, .submit, .dot-mark, .dot-label { transition: none; }
+  .cta:hover, .submit:hover { transform: none; }
+}

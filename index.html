@@ -3,11 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Krafting AI — Menschen, nicht Prozesse</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><title>Krafting AI — Menschen, nicht Prozesse</title>
 <meta name="description" content="Ich enable den Einzelnen zu AI-augmented Peak Performance. 80 % deiner Arbeit erledigt die AI — für die 20 % Menschliches hast du 80 % deiner Zeit.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<script src="experience.js" defer></script>
 <style>
   :root {
     --paper: #fbf9f4;
@@ -506,8 +505,15 @@
   }
   .nobr { white-space: nowrap; }
 </style>
+<link rel="stylesheet" href="experience.css">
 </head>
 <body>
+<a class="skip-link" href="#main-content"><span class="de">Zum Inhalt</span><span class="en">Skip to content</span></a>
+<canvas id="gravity-mesh" aria-hidden="true"></canvas>
+<div class="reading-progress" aria-hidden="true"><span></span></div>
+<nav class="chapter-nav" aria-label="Kapitel / Chapters"><a href="#start" class="chapter-dot" aria-label="Einstieg / Start"><span class="dot-label"><span class="de">Einstieg</span><span class="en">Start</span></span><span class="dot-mark" aria-hidden="true"></span></a><a href="#check" class="chapter-dot" aria-label="Dein Stand / Your starting point"><span class="dot-label"><span class="de">Dein Stand</span><span class="en">Your starting point</span></span><span class="dot-mark" aria-hidden="true"></span></a><a href="#offer" class="chapter-dot" aria-label="Dein Einstieg / Your next step"><span class="dot-label"><span class="de">Dein Einstieg</span><span class="en">Your next step</span></span><span class="dot-mark" aria-hidden="true"></span></a><a href="#arbeitsweise" class="chapter-dot" aria-label="So arbeiten wir / How we work"><span class="dot-label"><span class="de">So arbeiten wir</span><span class="en">How we work</span></span><span class="dot-mark" aria-hidden="true"></span></a><a href="#steckbrief" class="chapter-dot" aria-label="Julius / Julius"><span class="dot-label"><span class="de">Julius</span><span class="en">Julius</span></span><span class="dot-mark" aria-hidden="true"></span></a><a href="#einblicke" class="chapter-dot" aria-label="Einblicke / Field notes"><span class="dot-label"><span class="de">Einblicke</span><span class="en">Field notes</span></span><span class="dot-mark" aria-hidden="true"></span></a><a href="#contact" class="chapter-dot" aria-label="Gespräch / Let’s talk"><span class="dot-label"><span class="de">Gespräch</span><span class="en">Let’s talk</span></span><span class="dot-mark" aria-hidden="true"></span></a></nav>
+<div class="mobile-chapters"><label for="chapter-select"><span class="de">Kapitel</span><span class="en">Chapter</span></label><select id="chapter-select"><option value="#start" data-de="01 · Einstieg" data-en="01 · Start">01 · Einstieg</option><option value="#check" data-de="02 · Dein Stand" data-en="02 · Your starting point">02 · Dein Stand</option><option value="#offer" data-de="03 · Dein Einstieg" data-en="03 · Your next step">03 · Dein Einstieg</option><option value="#arbeitsweise" data-de="04 · So arbeiten wir" data-en="04 · How we work">04 · So arbeiten wir</option><option value="#steckbrief" data-de="05 · Julius" data-en="05 · Julius">05 · Julius</option><option value="#einblicke" data-de="06 · Einblicke" data-en="06 · Field notes">06 · Einblicke</option><option value="#contact" data-de="07 · Gespräch" data-en="07 · Let’s talk">07 · Gespräch</option></select></div>
+
 <div class="sheet">
 
   <header class="masthead">
@@ -524,7 +530,10 @@
     </div>
   </header>
 
-  <section class="hero">
+<main id="main-content">
+  <section class="hero chapter" id="start" data-chapter aria-labelledby="chapter-start" tabindex="-1">
+    <div class="chapter-caption" id="chapter-start"><span class="chapter-number">01 / 07</span><span class="de">Einstieg</span><span class="en">Start</span></div>
+    <p class="brain-teaser">Borrow my brain. <em>Build your own.</em></p>
     <h1 class="headline">
       <span class="de">Ich enable den Einzelnen zu <span class="accent"><span class="nobr">AI-augmented</span> Peak Performance.</span></span>
       <span class="en">I enable the individual to reach <span class="accent"><span class="nobr">AI-augmented</span> peak performance.</span></span>
@@ -533,41 +542,102 @@
       <span class="de">Ich bringe Menschen so weit, dass sie 80&nbsp;% ihrer Arbeit mit AI erledigen — und für die 20&nbsp;%, die wirklich menschlich sind, 80&nbsp;% ihrer Zeit haben.</span>
       <span class="en">I get people to the point where they do 80&nbsp;% of their work with AI — and for the 20&nbsp;% that is genuinely human, they have 80&nbsp;% of their time.</span>
     </p>
-    <a class="hero-link" href="#check"><span class="de">→ 30-Sekunden-Quick-Check: Wie viele Punkte hast du?</span><span class="en">→ 30-second quick check: how many points do you have?</span></a>
+    <div class="hero-actions"><a class="cta" href="#check"><span class="de">Mach den Quick-Check ↗</span><span class="en">Take the quick check ↗</span></a><a class="cta ghost" href="#contact"><span class="de">Lass uns sprechen</span><span class="en">Let’s talk</span></a></div>
+    <a class="scroll-hint" href="#check"><span class="de">Ein Kapitel weiter</span><span class="en">Next chapter</span><span aria-hidden="true">↓</span></a>
   </section>
 
-  <hr class="hair">
-
-  <section class="spec" id="steckbrief">
-    <div class="steck">
-      <div class="steck-head">
-        <span class="title"><span class="de">Steckbrief</span><span class="en">Profile</span></span>
-        <a class="li" href="https://www.linkedin.com/in/julius-nischk-7b763527/" target="_blank" rel="noopener">LinkedIn ↗</a>
+  <section class="check chapter" id="check" data-chapter aria-labelledby="chapter-check" tabindex="-1">
+    <div class="chapter-caption" id="chapter-check"><span class="chapter-number">02 / 07</span><span class="de">Dein Stand</span><span class="en">Your starting point</span></div>
+    <div class="kicker"><span class="de">30-Sekunden-Quick-Check</span><span class="en">30-second quick check</span></div>
+    <h2 class="check-head">
+      <span class="de">15 Punkte sind möglich. Wie viele hast du?</span>
+      <span class="en">15 points are possible. How many do you have?</span>
+    </h2>
+    <p class="check-for">
+      <span class="de">Fünf Fragen zu AI auf deinem eigenen Rechner, je bis zu 3 Punkte. Für alle, die noch keinen eigenen Agenten haben. Und für alle, die einen haben und nicht zufrieden sind. Beruflich oder privat, vom CEO bis zum Ruhestand.</span>
+      <span class="en">Five questions about AI on your own computer, up to 3 points each. For everyone who doesn't have their own agent yet. And for everyone who has one and isn't happy with it. Work or private, from CEO to retirement.</span>
+    </p>
+    <p class="service-note" id="quiz-local-note"><span class="de">Lokaler Test: das Ergebnis erscheint sofort hier. Nichts wird gesendet, du bleibst auf der Seite.</span><span class="en">Local test: your score appears here immediately. Nothing is sent, and you stay on this page.</span></p>
+    <form id="quiz"></form>
+    <div class="result" id="result" hidden>
+      <div class="score"><span id="r-score"></span><small>/ 15</small></div>
+      <div>
+        <p class="r-head" id="r-head"></p>
+        <p class="r-txt" id="r-txt"></p>
+        <p class="r-gap" id="r-gap"></p>
+        <a class="cta" href="#offer" id="r-cta"></a>
       </div>
-      <div class="steck-body">
-        <div class="photo">
-          <a href="julius.jpg" class="zoom" id="photo-open" aria-label="Foto vergrößern"><img src="julius.jpg" alt="Julius Nischk" onerror="this.closest('a').remove()"></a>
-          <span class="ph-note"><span class="de">Foto folgt</span><span class="en">Photo coming</span></span>
-        </div>
-      <div class="spec-grid">
-        <div class="item"><div class="k"><span class="de">Tokens verbraucht</span><span class="en">Tokens used</span></div><div class="v big">1.200M</div><div class="k" style="margin-top:2px"><span class="de">nicht behauptet</span><span class="en">not claimed</span></div></div>
-        <div class="item"><div class="k"><span class="de">Gerade im Bau</span><span class="en">Currently building</span></div><div class="v"><span class="de">3 Startups · 2 Apps im App Store</span><span class="en">3 startups · 2 apps in the App Store</span></div></div>
-        <div class="item"><div class="k"><span class="de">Arbeitsalltag</span><span class="en">Daily work</span></div><div class="v"><span class="de">großteils Agentic Coding</span><span class="en">mostly agentic coding</span></div></div>
-        <div class="item"><div class="k"><span class="de">Harness</span><span class="en">Harness</span></div><div class="v"><span class="de">gebaut, nicht gekauft</span><span class="en">built, not bought</span></div></div>
-        <div class="item"><div class="k">Second Brain</div><div class="v"><span class="de">komplette Blaupausen</span><span class="en">complete blueprints</span></div></div>
-        <div class="item"><div class="k"><span class="de">Einsatz</span><span class="en">Scope</span></div><div class="v"><span class="de">unternehmerisch &amp; privat</span><span class="en">business &amp; private</span></div></div>
-        <div class="item"><div class="k"><span class="de">Onboarding</span><span class="en">Onboarding</span></div><div class="v"><span class="de">remote &amp; vor Ort</span><span class="en">remote &amp; on-site</span></div></div>
-        <div class="item"><div class="k"><span class="de">Vorgespräch</span><span class="en">Intro call</span></div><div class="v"><span class="de">selbstverständlich, kostenlos</span><span class="en">free, of course</span></div></div>
-      </div>
-      </div>
-      <details class="tokens">
-        <summary><span class="de">Tokens pro Monat ansehen</span><span class="en">See tokens per month</span></summary>
-        <div class="tok-chart" id="tok-chart"></div>
-        <p class="tok-note"><span class="de">2026 gesamt rund 1.200M Tokens. Monatsverlauf geschätzt.</span><span class="en">About 1,200M tokens in 2026. Monthly split estimated.</span></p>
-      </details>
     </div>
   </section>
 
+  <section class="offer chapter" id="offer" data-chapter aria-labelledby="chapter-offer" tabindex="-1">
+    <div class="chapter-caption" id="chapter-offer"><span class="chapter-number">03 / 07</span><span class="de">Dein Einstieg</span><span class="en">Your next step</span></div>
+    <div class="audit" id="audit">
+      <div class="stamp"><span class="de">Festpreis</span><span class="en">Fixed price</span></div>
+      <div class="kicker" style="margin-bottom:14px"><span class="de">Der Einstieg · AI-Kickstart</span><span class="en">The entry point · AI kickstart</span></div>
+      <h2 class="audit-head">Borrow my brain.<br><span class="accent">Build your own.</span></h2>
+      <p class="audit-sub">
+        <span class="de">Du leihst dir meinen Kopf und baust dir dein eigenes Second Brain.</span>
+        <span class="en">You borrow my brain and build your own second brain.</span>
+      </p>
+      <p class="audit-body">
+        <span class="de">Was wir machen, steht im nächsten Kapitel unter „Das Setup“. Du kannst das alles nachbauen, und wenn es klappt, umso besser. Wenn du lieber willst, dass es einfach läuft, machen wir es zusammen.</span>
+        <span class="en">What we do is listed in the next chapter under “The setup”. You can rebuild all of it yourself, and if that works, great. If you'd rather have it simply run, we do it together.</span>
+      </p>
+      <div class="audit-cols">
+        <ol class="steps">
+          <li><b><span class="de">Wir richten deinen Agenten ein.</span><span class="en">We set up your agent.</span></b>
+            <span class="de">Auf deinem Mac, privat, wo es privat bleiben muss.</span><span class="en">On your Mac, private where it has to stay private.</span></li>
+          <li><b><span class="de">Dein Agent macht das Audit.</span><span class="en">Your agent runs the audit.</span></b>
+            <span class="de">Er fragt dich nach Zielen, Arbeit und Daten. Du antwortest.</span><span class="en">It asks about your goals, work and data. You answer.</span></li>
+          <li><b><span class="de">Du legst los.</span><span class="en">You get going.</span></b>
+            <span class="de">Die erste echte Aufgabe ist gelöst, der Fahrplan steht.</span><span class="en">The first real task is done, the roadmap is set.</span></li>
+        </ol>
+        <div class="price">
+          <div class="price-num">3.000&nbsp;€</div>
+          <div class="price-k">
+            <span class="de">Festpreis, zzgl. MwSt.<br>Per Screen Sharing oder vor Ort:<br>in Berlin ohne Aufpreis,<br>sonst zzgl. Reisekosten.</span>
+            <span class="en">Fixed price, plus VAT.<br>Via screen sharing or on-site:<br>in Berlin at no extra cost,<br>elsewhere plus travel.</span>
+          </div>
+          <a class="cta" href="#contact" data-topic="audit"><span class="de">Kickstart besprechen</span><span class="en">Discuss your kickstart</span></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="more">
+      <div class="more-col">
+        <div class="kicker" style="margin-bottom:10px"><span class="de">Danach · für Einzelne</span><span class="en">Next · for individuals</span></div>
+        <h3><span class="de">AI-Enablement in 2–3 Tagen</span><span class="en">AI enablement in 2–3 days</span></h3>
+        <div class="sub"><span class="de">z. B. für CEOs und CFOs · tageweise buchbar</span><span class="en">e.g. for CEOs and CFOs · bookable by the day</span></div>
+        <p>
+          <span class="de">Ich richte alles ein, wir arbeiten an deinen echten Aufgaben, bis es sitzt. Du bekommst ein Workbook und ein Playbook für deinen Alltag. Privacy-first.</span>
+          <span class="en">I set everything up, and we work on your real tasks until it sticks. You get a workbook and a playbook for your day-to-day. Privacy-first.</span>
+        </p>
+        <div class="spacer"></div>
+        <a class="cta ghost" href="#contact" data-topic="enablement"><span class="de">Enablement anfragen</span><span class="en">Ask about enablement</span></a>
+      </div>
+      <div class="more-col">
+        <div class="kicker" style="margin-bottom:10px"><span class="de">Dranbleiben · für alle im Team</span><span class="en">Keep going · for everyone on the team</span></div>
+        <h3>Weekly AI Coaching</h3>
+        <div class="sub"><span class="de">1 Stunde pro Woche · remote, auf Wunsch vor Ort</span><span class="en">1 hour a week · remote, on-site on request</span></div>
+        <p>
+          <span class="de">Keine Prozesse, sondern Menschen, die jede Woche besser werden. Jede Session folgt vier Fragen:</span>
+          <span class="en">No processes, just people getting better every week. Every session follows four questions:</span>
+        </p>
+        <ol>
+          <li><span class="de">Was hast du diese Woche gemacht?</span><span class="en">What did you do this week?</span></li>
+          <li><span class="de">Was ist aus letzter Woche geworden?</span><span class="en">What came of last week?</span></li>
+          <li><span class="de">Was hast du mit AI gelöst?</span><span class="en">What did you solve with AI?</span></li>
+          <li><span class="de">Wo bist du hängen geblieben?</span><span class="en">Where did you get stuck?</span></li>
+        </ol>
+        <div class="spacer"></div>
+        <a class="cta ghost" href="#contact" data-topic="coaching"><span class="de">Coaching anfragen</span><span class="en">Ask about coaching</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="working chapter" id="arbeitsweise" data-chapter aria-labelledby="chapter-arbeitsweise" tabindex="-1">
+    <div class="chapter-caption" id="chapter-arbeitsweise"><span class="chapter-number">04 / 07</span><span class="de">So arbeiten wir</span><span class="en">How we work</span></div>
   <section class="goal">
     <div class="kicker"><span class="de">Das Ziel</span><span class="en">The goal</span></div>
     <div class="ratio">
@@ -585,7 +655,6 @@
       </div>
     </div>
   </section>
-
   <section class="boundary">
     <div class="kicker"><span class="de">Die klare Kante</span><span class="en">The sharp edge</span></div>
     <p class="boundary-intro">
@@ -625,7 +694,6 @@
       <span class="en">A few agents don't change a product or a company. <span class="accent">The <span class="nobr">AI-augmented</span> leader is the lever.</span> The rest follows.</span>
     </p>
   </section>
-
   <section class="bandwidth">
     <div class="kicker"><span class="de">Das Setup</span><span class="en">The setup</span></div>
     <p class="setup-lead">
@@ -648,7 +716,6 @@
       <span class="en">The harness is a tool, not a worldview. <span class="accent">No model is a religion.</span></span>
     </p>
   </section>
-
   <section class="automations">
     <div class="kicker"><span class="de">Im Einsatz</span><span class="en">In the field</span></div>
     <ul class="auto-list">
@@ -662,95 +729,41 @@
       <span class="en">For the individual — not the department.</span>
     </p>
   </section>
-
-  <section class="check" id="check">
-    <div class="kicker"><span class="de">30-Sekunden-Quick-Check</span><span class="en">30-second quick check</span></div>
-    <h2 class="check-head">
-      <span class="de">15 Punkte sind möglich. Wie viele hast du?</span>
-      <span class="en">15 points are possible. How many do you have?</span>
-    </h2>
-    <p class="check-for">
-      <span class="de">Fünf Fragen zu AI auf deinem eigenen Rechner, je bis zu 3 Punkte. Für alle, die noch keinen eigenen Agenten haben. Und für alle, die einen haben und nicht zufrieden sind. Beruflich oder privat, vom CEO bis zum Ruhestand.</span>
-      <span class="en">Five questions about AI on your own computer, up to 3 points each. For everyone who doesn't have their own agent yet. And for everyone who has one and isn't happy with it. Work or private, from CEO to retirement.</span>
-    </p>
-    <form id="quiz"></form>
-    <div class="result" id="result" hidden>
-      <div class="score"><span id="r-score"></span><small>/ 15</small></div>
-      <div>
-        <p class="r-head" id="r-head"></p>
-        <p class="r-txt" id="r-txt"></p>
-        <p class="r-gap" id="r-gap"></p>
-        <a class="cta" href="#offer" id="r-cta"></a>
-      </div>
-    </div>
   </section>
 
-  <section class="offer" id="offer">
-    <div class="audit" id="audit">
-      <div class="stamp"><span class="de">Festpreis</span><span class="en">Fixed price</span></div>
-      <div class="kicker" style="margin-bottom:14px"><span class="de">Der Einstieg · AI-Kickstart</span><span class="en">The entry point · AI kickstart</span></div>
-      <h2 class="audit-head">Borrow my brain.<br><span class="accent">Build your own.</span></h2>
-      <p class="audit-sub">
-        <span class="de">Du leihst dir meinen Kopf und baust dir dein eigenes Second Brain.</span>
-        <span class="en">You borrow my brain and build your own second brain.</span>
-      </p>
-      <p class="audit-body">
-        <span class="de">Was wir machen, steht oben unter „Das Setup“. Du kannst das alles nachbauen, und wenn es klappt, umso besser. Wenn du lieber willst, dass es einfach läuft, machen wir es zusammen.</span>
-        <span class="en">What we do is listed above under “The setup”. You can rebuild all of it yourself, and if that works, great. If you'd rather have it simply run, we do it together.</span>
-      </p>
-      <div class="audit-cols">
-        <ol class="steps">
-          <li><b><span class="de">Wir richten deinen Agenten ein.</span><span class="en">We set up your agent.</span></b>
-            <span class="de">Auf deinem Mac, privat, wo es privat bleiben muss.</span><span class="en">On your Mac, private where it has to stay private.</span></li>
-          <li><b><span class="de">Dein Agent macht das Audit.</span><span class="en">Your agent runs the audit.</span></b>
-            <span class="de">Er fragt dich nach Zielen, Arbeit und Daten. Du antwortest.</span><span class="en">It asks about your goals, work and data. You answer.</span></li>
-          <li><b><span class="de">Du legst los.</span><span class="en">You get going.</span></b>
-            <span class="de">Die erste echte Aufgabe ist gelöst, der Fahrplan steht.</span><span class="en">The first real task is done, the roadmap is set.</span></li>
-        </ol>
-        <div class="price">
-          <div class="price-num">3.000&nbsp;€</div>
-          <div class="price-k">
-            <span class="de">Festpreis, zzgl. MwSt.<br>Per Screen Sharing oder vor Ort:<br>in Berlin ohne Aufpreis,<br>sonst zzgl. Reisekosten.</span>
-            <span class="en">Fixed price, plus VAT.<br>Via screen sharing or on-site:<br>in Berlin at no extra cost,<br>elsewhere plus travel.</span>
-          </div>
-          <a class="cta" href="#contact" data-topic="audit"><span class="de">Kickstart-Termin vereinbaren</span><span class="en">Book a kickstart</span></a>
+  <section class="spec chapter" id="steckbrief" data-chapter aria-labelledby="chapter-steckbrief" tabindex="-1">
+    <div class="chapter-caption" id="chapter-steckbrief"><span class="chapter-number">05 / 07</span><span class="de">Julius</span><span class="en">Julius</span></div>
+    <div class="steck">
+      <div class="steck-head">
+        <span class="title">Julius Nischk</span>
+        <a class="li" href="https://www.linkedin.com/in/julius-nischk-7b763527/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </div>
+      <div class="steck-body">
+        <div class="photo">
+          <a href="julius.jpg" class="zoom" id="photo-open" aria-label="Foto vergrößern"><img src="julius.jpg" alt="Julius Nischk" onerror="this.closest('a').remove()"></a>
+          <span class="ph-note"><span class="de">Foto folgt</span><span class="en">Photo coming</span></span>
         </div>
+      <div class="spec-grid">
+        <div class="item"><div class="k"><span class="de">Tokens verbraucht</span><span class="en">Tokens used</span></div><div class="v big">1.200M</div><div class="k" style="margin-top:2px"><span class="de">nicht behauptet</span><span class="en">not claimed</span></div></div>
+        <div class="item"><div class="k"><span class="de">Gerade im Bau</span><span class="en">Currently building</span></div><div class="v"><span class="de">3 Startups · 2 Apps im App Store</span><span class="en">3 startups · 2 apps in the App Store</span></div></div>
+        <div class="item"><div class="k"><span class="de">Arbeitsalltag</span><span class="en">Daily work</span></div><div class="v"><span class="de">großteils Agentic Coding</span><span class="en">mostly agentic coding</span></div></div>
+        <div class="item"><div class="k"><span class="de">Harness</span><span class="en">Harness</span></div><div class="v"><span class="de">gebaut, nicht gekauft</span><span class="en">built, not bought</span></div></div>
+        <div class="item"><div class="k">Second Brain</div><div class="v"><span class="de">komplette Blaupausen</span><span class="en">complete blueprints</span></div></div>
+        <div class="item"><div class="k"><span class="de">Einsatz</span><span class="en">Scope</span></div><div class="v"><span class="de">unternehmerisch &amp; privat</span><span class="en">business &amp; private</span></div></div>
+        <div class="item"><div class="k"><span class="de">Onboarding</span><span class="en">Onboarding</span></div><div class="v"><span class="de">remote &amp; vor Ort</span><span class="en">remote &amp; on-site</span></div></div>
+        <div class="item"><div class="k"><span class="de">Vorgespräch</span><span class="en">Intro call</span></div><div class="v"><span class="de">selbstverständlich, kostenlos</span><span class="en">free, of course</span></div></div>
       </div>
-    </div>
-
-    <div class="more">
-      <div class="more-col">
-        <div class="kicker" style="margin-bottom:10px"><span class="de">Danach · für Einzelne</span><span class="en">Next · for individuals</span></div>
-        <h3><span class="de">AI-Enablement in 2–3 Tagen</span><span class="en">AI enablement in 2–3 days</span></h3>
-        <div class="sub"><span class="de">z. B. für CEOs und CFOs · tageweise buchbar</span><span class="en">e.g. for CEOs and CFOs · bookable by the day</span></div>
-        <p>
-          <span class="de">Ich richte alles ein, wir arbeiten an deinen echten Aufgaben, bis es sitzt. Du bekommst ein Workbook und ein Playbook für deinen Alltag. Privacy-first.</span>
-          <span class="en">I set everything up, and we work on your real tasks until it sticks. You get a workbook and a playbook for your day-to-day. Privacy-first.</span>
-        </p>
-        <div class="spacer"></div>
-        <a class="cta ghost" href="#contact" data-topic="enablement"><span class="de">Enablement anfragen</span><span class="en">Ask about enablement</span></a>
       </div>
-      <div class="more-col">
-        <div class="kicker" style="margin-bottom:10px"><span class="de">Dranbleiben · für alle im Team</span><span class="en">Keep going · for everyone on the team</span></div>
-        <h3>Weekly AI Coaching</h3>
-        <div class="sub"><span class="de">1 Stunde pro Woche · remote, auf Wunsch vor Ort</span><span class="en">1 hour a week · remote, on-site on request</span></div>
-        <p>
-          <span class="de">Keine Prozesse, sondern Menschen, die jede Woche besser werden. Jede Session folgt vier Fragen:</span>
-          <span class="en">No processes, just people getting better every week. Every session follows four questions:</span>
-        </p>
-        <ol>
-          <li><span class="de">Was hast du diese Woche gemacht?</span><span class="en">What did you do this week?</span></li>
-          <li><span class="de">Was ist aus letzter Woche geworden?</span><span class="en">What came of last week?</span></li>
-          <li><span class="de">Was hast du mit AI gelöst?</span><span class="en">What did you solve with AI?</span></li>
-          <li><span class="de">Wo bist du hängen geblieben?</span><span class="en">Where did you get stuck?</span></li>
-        </ol>
-        <div class="spacer"></div>
-        <a class="cta ghost" href="#contact" data-topic="coaching"><span class="de">Coaching anfragen</span><span class="en">Ask about coaching</span></a>
-      </div>
+      <details class="tokens">
+        <summary><span class="de">Tokens pro Monat ansehen</span><span class="en">See tokens per month</span></summary>
+        <div class="tok-chart" id="tok-chart"></div>
+        <p class="tok-note"><span class="de">2026 gesamt rund 1.200M Tokens. Monatsverlauf geschätzt.</span><span class="en">About 1,200M tokens in 2026. Monthly split estimated.</span></p>
+      </details>
     </div>
   </section>
 
-  <section class="proof">
+  <section class="proof chapter" id="einblicke" data-chapter aria-labelledby="chapter-einblicke" tabindex="-1">
+    <div class="chapter-caption" id="chapter-einblicke"><span class="chapter-number">06 / 07</span><span class="de">Einblicke</span><span class="en">Field notes</span></div>
     <div class="kicker"><span class="de">Der Beweis</span><span class="en">The proof</span></div>
     <p class="lede-mini">
       <span class="de">Kein Newsletter, der zuspammt. Ein Beweisstück. Einmal die Woche: wie ich mit diesen Modellen wirklich arbeite — hands-on, im Jetzt, keine Floskeln. Melde dich an und sieh selbst.</span>
@@ -761,17 +774,28 @@
       <input type="hidden" name="embed" value="1">
       <button type="submit" class="submit"><span class="de">Anmelden</span><span class="en">Sign up</span></button>
     </form>
+    <p class="service-note"><span class="de">Versand über Buttondown. Anmeldung freiwillig, jederzeit abbestellbar.</span><span class="en">Sent via Buttondown. Optional signup; unsubscribe at any time.</span> <a href="datenschutz.html"><span class="de">Datenschutz</span><span class="en">Privacy</span></a></p>
     <div class="form-note" id="newsletter-note"><span class="de">Danach kommt eine Bestätigungs-Mail — erst damit bist du drin.</span><span class="en">A confirmation email follows — that's what completes your signup.</span></div>
   </section>
 
-  <section class="contact" id="contact">
-    <div class="kicker">Kontakt</div>
+  <section class="contact chapter" id="contact" data-chapter aria-labelledby="chapter-contact" tabindex="-1">
+    <div class="chapter-caption" id="chapter-contact"><span class="chapter-number">07 / 07</span><span class="de">Gespräch</span><span class="en">Let’s talk</span></div>
+    <div class="kicker"><span class="de">Lass uns sprechen</span><span class="en">Let’s talk</span></div>
+    <div class="booking-panel" data-reveal>
+      <div class="booking-mark" aria-hidden="true"><span>30</span><small>MIN</small><span class="orbit"></span></div>
+      <div><h2><span class="de">Ein Gespräch. Ein guter Anfang.</span><span class="en">One conversation. A good start.</span></h2>
+      <p><span class="de">Lass uns herausfinden, was AI in deinem Alltag verändern kann. 30 Minuten zum Kennenlernen, kostenlos und unverbindlich. Online über Google Meet.</span><span class="en">Let’s find out what AI can change in your day-to-day. A free, no-obligation 30-minute introduction, online via Google Meet.</span></p>
+      <a class="cta booking-link" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ3_2ByXmEe9E0c6wsrfu4Cp4Nu03tUD45-xtNpioFIloNom24cDbFUs9xc1hYBol0RcDhxBMulI" target="_blank" rel="noopener noreferrer"><span class="de">Verfügbare Termine ansehen ↗</span><span class="en">See available times ↗</span></a>
+      <p class="service-note"><span class="de">Öffnet den Google-Buchungskalender in einem neuen Tab. Google wird auf dieser Seite nicht eingebunden. Das Vorgespräch ist keine Buchung des kostenpflichtigen Kickstarts.</span><span class="en">Opens Google’s booking calendar in a new tab. Google is not embedded on this page. The intro call does not book the paid kickstart.</span></p></div>
+    </div>
     <div class="contact-grid">
       <div>
         <div class="contact-tagline">
           <span class="de">Eine Person. Ein Workspace. Ein Gespräch.</span>
           <span class="en">One person. One workspace. One conversation.</span>
         </div>
+        <p class="sender">Julius Nischk · Berlin</p>
+        <p class="contact-alternative"><span class="de">Lieber erst schreiben? Das geht natürlich auch.</span><span class="en">Prefer to write first? That works too.</span></p>
         <div class="contact-email">
           <a href="mailto:juliusnischk@icloud.com">juliusnischk@icloud.com</a>
         </div>
@@ -809,11 +833,13 @@
         <button type="submit" class="submit"><span class="de">Schreib mir</span><span class="en">Write to me</span></button>
       </form>
     </div>
+    <p class="service-note"><span class="de">Das Formular öffnet dein E-Mail-Programm. Erst dort versendest du deine Nachricht.</span><span class="en">This form opens your email app. You send your message from there.</span></p>
     <div class="form-note" id="contact-note" style="margin-top:20px"></div>
   </section>
-
+</main>
   <footer class="footer">
     <div><span class="de">Eine Person. Ein Workspace. Ein Gespräch.</span><span class="en">One person. One workspace. One conversation.</span></div>
+    <div class="footer-identity"><address>Julius Nischk<br>Seylerstraße 5 · 14059 Berlin</address><a href="mailto:juliusnischk@icloud.com">juliusnischk@icloud.com</a><nav aria-label="Rechtliches / Legal"><a href="impressum.html"><span class="de">Impressum</span><span class="en">Legal notice</span></a><a href="datenschutz.html"><span class="de">Datenschutz</span><span class="en">Privacy</span></a></nav></div>
     <div class="note">KRAFTING AI — <span class="de">keine Floskeln</span><span class="en">no fluff</span></div>
   </footer>
 
@@ -827,9 +853,9 @@
     var TOPIC = { de: ['AI-Kickstart', 'AI-Enablement', 'Weekly AI Coaching', 'Etwas anderes'], en: ['AI kickstart', 'AI enablement', 'Weekly AI coaching', 'Something else'] };
     var CONTACT_EMAIL = 'juliusnischk@icloud.com';
 
-    function setLang(lang) {
+    function setLang(lang, persist) {
       document.documentElement.lang = lang;
-      try { localStorage.setItem('crafting-lang', lang); } catch (e) {}
+      if (persist) { try { localStorage.setItem('crafting-lang', lang); } catch (e) {} }
       var opts = document.querySelectorAll('#c-scope option');
       var labels = SCOPE[lang];
       for (var i = 0; i < opts.length; i++) { opts[i].textContent = labels[i]; }
@@ -838,7 +864,7 @@
     }
 
     document.getElementById('lang-toggle').addEventListener('click', function () {
-      setLang(document.documentElement.lang === 'de' ? 'en' : 'de');
+      setLang(document.documentElement.lang === 'de' ? 'en' : 'de', true);
     });
 
     setLang((function () { try { return localStorage.getItem('crafting-lang') || 'de'; } catch (e) { return 'de'; } })());

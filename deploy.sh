@@ -14,7 +14,7 @@ if [ "$SERVER" = "BITTE-EINTRAGEN" ]; then
 fi
 
 # Nur das, was online gehört
-DATEIEN=(index.html julius.jpg)
+DATEIEN=(index.html julius.jpg impressum.html datenschutz.html experience.css experience.js favicon.svg assets)
 
 echo "Probelauf (es wird noch nichts kopiert):"
 rsync -avzn "${DATEIEN[@]}" "$SERVER:$ZIEL/"
