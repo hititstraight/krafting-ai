@@ -73,6 +73,13 @@ class SiteTests(unittest.TestCase):
         self.assertIn('href="impressum.html"', self.html)
         self.assertIn('href="datenschutz.html"', self.html)
 
+    def test_contact_address(self):
+        for name in ('index.html', 'impressum.html', 'datenschutz.html'):
+            text = (ROOT / name).read_text(encoding='utf-8')
+            self.assertIn('mailto:julius@krafting.ai', text, name)
+            self.assertNotIn('icloud', text.lower(), name)
+        self.assertIn("CONTACT_EMAIL = 'julius@krafting.ai'", self.html)
+
     def test_existing_forms_and_offer_preserved(self):
         ids = {a.get('id') for t, a in self.doc.nodes}
         self.assertTrue({'quiz', 'result', 'contact-form', 'newsletter-form', 'lang-toggle', 'photo-open'} <= ids)
